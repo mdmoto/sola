@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import PrecheckWidget from "@/components/subsidy/PrecheckWidget";
+import SavingsCalculator from "@/components/subsidy/SavingsCalculator";
 import {
   CampaignLang,
   SUBSIDY_CAMPAIGN_COPY,
@@ -326,8 +327,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= 2B. ELECTRICITY BILL SAVINGS CALCULATOR ================= */}
+      <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
+        <div className="container mx-auto px-5 md:px-8 max-w-6xl">
+          <SavingsCalculator
+            copy={copy.calculator}
+            onJumpToPrecheck={() => scrollToPrecheck("web")}
+          />
+        </div>
+      </section>
+
       {/* ================= 3. PRICING STRUCTURE & PACKAGE SCOPE ================= */}
-      <section className="py-14 sm:py-24 bg-white border-b border-slate-200">
+      <section className="py-14 sm:py-24 bg-paper border-b border-slate-200">
         <div className="container mx-auto px-5 md:px-8 max-w-6xl">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 space-y-8">
@@ -374,7 +385,7 @@ export default function Home() {
       </section>
 
       {/* ================= 4. ELIGIBILITY — SIMPLE 4-ROW LIST (NO CARDS) ================= */}
-      <section className="py-14 sm:py-24 bg-paper border-b border-slate-200">
+      <section className="py-14 sm:py-24 bg-white border-b border-slate-200">
         <div className="container mx-auto px-5 md:px-8 max-w-5xl">
           <div className="space-y-2.5 mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-[1.3]">
@@ -404,7 +415,7 @@ export default function Home() {
       </section>
 
       {/* ================= 5. INSTALLATION STEPS — NUMBERED TIMELINE ================= */}
-      <section className="py-14 sm:py-24 bg-white">
+      <section className="py-14 sm:py-24 bg-paper">
         <div className="container mx-auto px-5 md:px-8 max-w-5xl">
           <h2 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-[1.3] mb-10 sm:mb-12">
             {copy.stepsSection.title}

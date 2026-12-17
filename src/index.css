@@ -42,4 +42,33 @@
     background-repeat: repeat-x;
     height: 10px;
   }
+
+  .bill-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: #CBD5E1;
+    cursor: pointer;
+  }
+
+  .bill-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: #00243F;
+    border: 3px solid #FFB81C;
+    cursor: pointer;
+  }
+
+  .bill-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: #00243F;
+    border: 3px solid #FFB81C;
+    cursor: pointer;
+  }
 }

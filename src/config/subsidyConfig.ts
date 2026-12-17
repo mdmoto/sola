@@ -55,5 +55,27 @@ export const SUBSIDY_CONFIG = {
   OUT_OF_POCKET_THB: 0,
   REFERRAL_REWARD_THB: 2000,
   FIRST_BATCH_QUOTA: 10000,
+
+  /**
+   * Electricity Bill Savings Calculator Parameters (3kW Residential Tier)
+   */
+  // TODO: 需要业务方确认 — 3kW 系统每月预计发电量（度 / kWh，目前采用现有文案约 360 度）
+  SYSTEM_3KW_MONTHLY_GEN_KWH: 360,
+
+  // TODO: 需要业务方确认 — 余电上网官方回购电价（泰铢/度，PEA/MEA 民间光伏 FiT 现行标准 2.2）
   FIT_BUYBACK_RATE_THB: 2.2,
+
+  // TODO: 需要业务方确认 — 家庭白天用电自用比例（0~1，先设 0.5）
+  DAYTIME_SELF_USE_RATIO: 0.5,
+
+  // TODO: 需要业务方确认 — 泰国居民住宅综合电价（泰铢/度，先设 4.2）
+  RESIDENTIAL_TARIFF_THB: 4.2,
+
+  /**
+   * Calculator slider bounds (THB / month)
+   */
+  CALC_BILL_MIN_THB: 500,
+  CALC_BILL_MAX_THB: 5000,
+  CALC_BILL_STEP_THB: 100,
+  CALC_BILL_DEFAULT_THB: 2000,
 } as const;

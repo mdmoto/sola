@@ -159,6 +159,15 @@ export interface CampaignCopy {
     sub: string;
     cta: string;
   };
+  calculator: {
+    title: string;
+    billLabel: string;
+    monthlyResultLabel: string;
+    yearlyResultLabel: string;
+    unitThb: string;
+    disclaimer: string;
+    ctaBtn: string;
+  };
 }
 
 export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
@@ -435,6 +444,15 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       label: "โซลาร์ 3kW จ่ายส่วนต่าง 0 บาท",
       sub: "รอบแรกจำกัด 10,000 สิทธิ์ เช็คฟรีไม่มีค่าใช้จ่าย",
       cta: "เช็คสิทธิ์ฟรีใน 1 นาที",
+    },
+    calculator: {
+      title: "คำนวณยอดประหยัดค่าไฟเบื้องต้น",
+      billLabel: "ค่าไฟรายเดือน",
+      monthlyResultLabel: "คาดว่าจะประหยัดได้ต่อเดือน",
+      yearlyResultLabel: "ประหยัดได้ต่อปี",
+      unitThb: "บาท",
+      disclaimer: "ค่าประมาณการ ขึ้นอยู่กับการใช้ไฟฟ้าจริง",
+      ctaBtn: "เช็คสิทธิ์ฟรี",
     },
   },
 
@@ -715,6 +733,15 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       sub: "First 10,000 homes quota, 1-min free pre-check",
       cta: "Check Eligibility Free in 1 Min",
     },
+    calculator: {
+      title: "Estimate Your Electricity Bill Savings",
+      billLabel: "Monthly Electricity Bill",
+      monthlyResultLabel: "Estimated Monthly Savings",
+      yearlyResultLabel: "Annual Savings",
+      unitThb: "THB",
+      disclaimer: "Estimate only, subject to actual electricity usage",
+      ctaBtn: "Check Eligibility Free",
+    },
   },
 
   zh: {
@@ -992,6 +1019,15 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       label: "3kW 光伏 0 泰铢免费装",
       sub: "首批限量 10,000 户，免费查资格",
       cta: "1 分钟免费查资格",
+    },
+    calculator: {
+      title: "估算您的电费节省金额",
+      billLabel: "每月电费",
+      monthlyResultLabel: "预计每月节省",
+      yearlyResultLabel: "一年节省",
+      unitThb: "泰铢",
+      disclaimer: "估算，以实际用电为准",
+      ctaBtn: "免费查资格",
     },
   },
 };
