@@ -46,7 +46,7 @@ export default function Footer() {
               <a href="https://www.facebook.com/share/1CXofwPmAn/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="p-2 bg-gray-800 rounded-full hover:bg-[#1877F2] transition-colors group" aria-label="Facebook">
                 <Facebook className="w-5 h-5 text-gray-400 group-hover:text-white" />
               </a>
-              <a href="https://line.me/ti/p/~cola-sola" target="_blank" rel="noopener noreferrer" className="p-2 bg-gray-800 rounded-full hover:bg-[#06C755] transition-colors group" aria-label="LINE">
+              <a href="https://line.me/ti/p/4DMU6A7WvU" target="_blank" rel="noopener noreferrer" className="p-2 bg-gray-800 rounded-full hover:bg-[#06C755] transition-colors group" aria-label="LINE">
                 <LineIcon className="w-5 h-5 text-gray-400 group-hover:text-white" />
               </a>
               <a href="https://www.tiktok.com/@colasola6" target="_blank" rel="noopener noreferrer" className="p-2 bg-gray-800 rounded-full hover:bg-[#ff0050] transition-colors group" aria-label="TikTok">

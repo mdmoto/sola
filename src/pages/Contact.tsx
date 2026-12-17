@@ -148,7 +148,7 @@ export default function Contact() {
                   </a>
 
                   <a
-                    href="https://line.me/ti/p/~cola-sola"
+                    href="https://line.me/ti/p/4DMU6A7WvU"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 p-4 rounded-2xl border border-gray-100 bg-white hover:border-[#06C755]/30 hover:bg-[#06C755]/5 transition-all duration-300 group"
@@ -158,7 +158,7 @@ export default function Contact() {
                     </div>
                     <div className="min-w-0">
                       <p className="font-semibold text-gray-900 group-hover:text-[#06C755] transition-colors">LINE</p>
-                      <p className="text-sm text-gray-500 truncate">cola-sola</p>
+                      <p className="text-sm text-gray-500 truncate">ColaSola Official</p>
                     </div>
                     <svg className="w-5 h-5 text-gray-300 group-hover:text-[#06C755] ml-auto shrink-0 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                   </a>

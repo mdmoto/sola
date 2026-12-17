@@ -6,8 +6,10 @@ import en from "./locales/en";
 import th from "./locales/th";
 import ja from "./locales/ja";
 
-const SUPPORTED_LANGS = ["th", "en", "zh", "ja"] as const;
+const SUPPORTED_LANGS = ["th", "en", "zh"] as const;
 type SupportedLang = (typeof SUPPORTED_LANGS)[number];
+
+export const LANG_STORAGE_KEY = "colasola_lang_v2";
 
 function normalizeLang(raw: string | null | undefined): SupportedLang | null {
   if (!raw) return null;
@@ -16,19 +18,24 @@ function normalizeLang(raw: string | null | undefined): SupportedLang | null {
   return (SUPPORTED_LANGS as readonly string[]).includes(base) ? (base as SupportedLang) : null;
 }
 
+/**
+ * Default strictly to Thai ("th") for first-time visitors on Thailand People's Solar campaign,
+ * while respecting explicit user selection saved via the top-right 3-language switcher.
+ */
 function getInitialLanguage(): SupportedLang {
   try {
-    const saved = normalizeLang(localStorage.getItem("lng"));
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = normalizeLang(params.get("lang"));
+      if (urlLang) return urlLang;
+    }
+    const saved = normalizeLang(localStorage.getItem(LANG_STORAGE_KEY));
     if (saved) return saved;
   } catch {
-    // ignore
+    // ignore storage errors
   }
 
-  const browserLang =
-    typeof navigator !== "undefined"
-      ? normalizeLang(navigator.language) ?? normalizeLang(navigator.languages?.[0])
-      : null;
-  return browserLang ?? "th";
+  return "th";
 }
 
 i18n
@@ -43,7 +50,7 @@ i18n
     lng: getInitialLanguage(),
     fallbackLng: 'th',
     interpolation: {
-      escapeValue: false, // react already safes from xss
+      escapeValue: false,
     }
   });
 

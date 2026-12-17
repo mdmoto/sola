@@ -28,7 +28,7 @@ export const businessProfile = {
     "https://ai.lazzor.com",
     "https://cloud.lazzor.com",
     "https://www.facebook.com/share/1CXofwPmAn/?mibextid=wwXIfr",
-    "https://line.me/ti/p/~cola-sola",
+    "https://line.me/ti/p/4DMU6A7WvU",
     "https://www.tiktok.com/@colasola6",
   ],
 };

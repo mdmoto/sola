@@ -9,6 +9,7 @@ import {
   buildWebSiteSchema,
   geoKeywords,
 } from "@/lib/geo";
+import { CampaignLang, SUBSIDY_CAMPAIGN_COPY } from "@/locales/subsidyCampaign";
 
 const routeToSeoKey: Record<string, string> = {
   "/": "home",
@@ -75,10 +76,20 @@ export default function Seo() {
   useEffect(() => {
     const normalizedPathname = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
     const seoKey = routeToSeoKey[normalizedPathname] ?? "home";
-    const title = t(`seo.pages.${seoKey}.title`);
-    const description = t(`seo.pages.${seoKey}.description`);
-    const url = canonicalUrl(normalizedPathname);
     const locale = i18n.language || "th";
+    const langBase = locale.split("-")[0];
+    const campaignLang: CampaignLang =
+      langBase === "en" || langBase === "zh" || langBase === "th" ? langBase : "th";
+
+    const title =
+      normalizedPathname === "/"
+        ? SUBSIDY_CAMPAIGN_COPY[campaignLang].meta.title
+        : t(`seo.pages.${seoKey}.title`);
+    const description =
+      normalizedPathname === "/"
+        ? SUBSIDY_CAMPAIGN_COPY[campaignLang].meta.description
+        : t(`seo.pages.${seoKey}.description`);
+    const url = canonicalUrl(normalizedPathname);
 
     document.title = title;
     document.documentElement.lang = locale;
@@ -114,7 +125,10 @@ export default function Seo() {
     upsertJsonLd("jsonld-website", buildWebSiteSchema(t("seo.defaultDescription")));
     upsertJsonLd("jsonld-breadcrumbs", buildBreadcrumbSchema(normalizedPathname, t(`nav.${seoKey}`)));
 
-    if (normalizedPathname === "/services") {
+    if (normalizedPathname === "/") {
+      const homeFaqs = SUBSIDY_CAMPAIGN_COPY[campaignLang].faqsSection.items;
+      upsertJsonLd("jsonld-faq", buildFaqSchema(homeFaqs, url));
+    } else if (normalizedPathname === "/services") {
       const faqs = t("services.faqs", { returnObjects: true }) as Array<{ q: string; a: string }>;
       upsertJsonLd("jsonld-faq", buildFaqSchema(faqs, url));
     } else {

@@ -15,10 +15,19 @@ export default {
             light: '#1B6DA8',
             dark: '#003359'
           },
+          green: {
+            DEFAULT: '#059669',
+            light: '#10B981',
+            dark: '#047857'
+          },
           yellow: {
             DEFAULT: '#FFB81C',
             light: '#FFCB4F',
             dark: '#D99811'
+          },
+          line: {
+            DEFAULT: '#06C755',
+            dark: '#05B04A'
           }
         }
       },
