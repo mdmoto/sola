@@ -90,7 +90,7 @@ export default function About() {
       <section className="relative w-full min-h-[85vh] md:min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=luxury%20villa%20with%20solar%20panels%20in%20phuket%20thailand%20at%20sunset%2C%20high%20quality%2C%20photorealistic&image_size=landscape_16_9"
+            src="/images/projects/mae-rim-villa-8kw.jpg"
             alt={t("home.hero.bgAlt")}
             className="w-full h-full object-cover animate-pulse-slow"
           />
@@ -443,7 +443,7 @@ export default function About() {
               className="relative rounded-3xl overflow-hidden shadow-2xl shadow-cola-blue-dark/20 aspect-[4/3] lg:aspect-square"
             >
               <img
-                src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=engineers%20installing%20solar%20panels%20on%20a%20luxury%20home%20roof%2C%20professional%2C%20high%20quality&image_size=square_hd"
+                src="/images/projects/hang-dong-install.jpg"
                 alt={t("home.why.imageAlt")}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -494,24 +494,24 @@ export default function About() {
             >
               <div className="space-y-4">
                 <img
-                  src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=friendly%20solar%20engineering%20team%20in%20thailand%20smiling%2C%20high%20quality&image_size=landscape_4_3"
+                  src="/images/projects/engineer-inspection.jpg"
                   alt="Solar team"
                   className="rounded-2xl h-48 w-full object-cover"
                 />
                 <img
-                  src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=close%20up%20of%20solar%20panel%20installation%20on%20roof%20tiles&image_size=portrait_4_3"
+                  src="/images/projects/panel-cleaning-om.jpg"
                   alt="Solar installation"
                   className="rounded-2xl h-64 w-full object-cover"
                 />
               </div>
               <div className="space-y-4 pt-8">
                 <img
-                  src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=beautiful%20villa%20with%20solar%20panels%20in%20chiang%20mai%20thailand&image_size=portrait_4_3"
+                  src="/images/projects/chiang-mai-commercial-45kw.jpg"
                   alt="Solar panels"
                   className="rounded-2xl h-64 w-full object-cover"
                 />
                 <img
-                  src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=eco%20friendly%20green%20home%20concept%20with%20solar%20panels&image_size=landscape_4_3"
+                  src="/images/projects/chiang-rai-resort-20kw.jpg"
                   alt="Green energy"
                   className="rounded-2xl h-48 w-full object-cover"
                 />

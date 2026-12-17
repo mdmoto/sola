@@ -22,3 +22,34 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment & sensitive credentials (NEVER commit)
+.env
+.env.*
+social_cookies.json
+*cookie*.json
+*cookie*.png
+
+# Local office documents, contracts & spreadsheets in workspace root
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.xmind
+.~*
+
+# Local automation scripts, scratch folders & social screenshots
+/*.py
+/workflow*.json
+/sss/
+/colasola-seo-audit/
+/colasola*.png
+/logo.png
+/image.png
+/*.jpg
+/*.jpeg
+/facebook_*.png
+/fb_*.png
+/tiktok_*.png
+/xhs_*.png
+/test_*.png

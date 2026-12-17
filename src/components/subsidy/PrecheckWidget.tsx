@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Camera,
   Check,
@@ -27,6 +28,7 @@ import {
   processUploadImage,
 } from "@/lib/imageProcessor";
 import { CampaignCopy, CampaignLang } from "@/locales/subsidyCampaign";
+import { getOrCreateOwnRefCode } from "@/lib/referralCode";
 
 interface PrecheckWidgetProps {
   copy: CampaignCopy["precheck"];
@@ -104,8 +106,12 @@ function StylizedQrPlaceholder() {
 function generateOrderNumber(): string {
   const now = new Date();
   const yyyymm = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}`;
-  const rand = Math.floor(100 + Math.random() * 900);
-  return `CS-${yyyymm}-${rand}`;
+  const randomBytes = new Uint16Array(1);
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    crypto.getRandomValues(randomBytes);
+    return `CS-${yyyymm}-${1000 + (randomBytes[0] % 9000)}`;
+  }
+  return `CS-${yyyymm}-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
 export default function PrecheckWidget({
@@ -138,7 +144,7 @@ export default function PrecheckWidget({
 
   const [receiptData, setReceiptData] = useState<{
     orderNo: string;
-    phoneNormalized: string;
+    ownRefCode: string;
   } | null>(null);
   const [copiedId, setCopiedId] = useState<boolean>(false);
   const [copiedRef, setCopiedRef] = useState<boolean>(false);
@@ -297,12 +303,14 @@ export default function PrecheckWidget({
 
     const normalizedPhone = normalizeThaiPhone(phone);
     let generatedOrderNo = generateOrderNumber();
+    let ownRefCode = getOrCreateOwnRefCode();
 
     // Build compliant FormData payload
     const formData = new FormData();
     formData.append("source", "web");
     formData.append("order_no", generatedOrderNo);
     formData.append("ref_code", refCode);
+    formData.append("own_ref_code", ownRefCode);
     formData.append("phone", normalizedPhone);
     formData.append("line_id", lineId.trim());
     formData.append("lang", lang);
@@ -329,6 +337,9 @@ export default function PrecheckWidget({
             if (json?.order_no || json?.precheck_id || json?.id) {
               generatedOrderNo = String(json.order_no || json.precheck_id || json.id);
             }
+            if (json?.own_ref_code) {
+              ownRefCode = String(json.own_ref_code);
+            }
           } catch {
             // Non-JSON 2xx webhook response (e.g. Make.com "Accepted") is completely valid
           }
@@ -342,7 +353,7 @@ export default function PrecheckWidget({
 
       setReceiptData({
         orderNo: generatedOrderNo,
-        phoneNormalized: normalizedPhone,
+        ownRefCode,
       });
     } catch (err) {
       // Never show a success receipt when the server did not receive the photos:
@@ -368,7 +379,7 @@ export default function PrecheckWidget({
   const handleCopyReferralFromReceipt = async () => {
     if (!receiptData) return;
     const origin = typeof window !== "undefined" ? window.location.origin : "https://www.colasola.com";
-    const link = `${origin}/?ref=${encodeURIComponent(receiptData.phoneNormalized)}`;
+    const link = `${origin}/?ref=${encodeURIComponent(receiptData.ownRefCode)}`;
     try {
       await navigator.clipboard.writeText(link);
       setCopiedRef(true);
@@ -882,6 +893,18 @@ export default function PrecheckWidget({
                         {copy.pdpaSubNote}
                       </span>
                     )}
+                    <Link
+                      to="/privacy"
+                      target="_blank"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-block mt-1.5 text-xs font-semibold text-cola-blue hover:underline"
+                    >
+                      {lang === "th"
+                        ? "อ่านนโยบายความเป็นส่วนตัว (PDPA) ฉบับเต็ม ↗"
+                        : lang === "zh"
+                        ? "查看《泰国 PDPA 隐私保护政策》全文 ↗"
+                        : "Read full Thailand PDPA Privacy Policy ↗"}
+                    </Link>
                   </span>
                 </label>
               </div>
@@ -1170,9 +1193,14 @@ export default function PrecheckWidget({
 
               {/* Viral 2,000 THB Neighbor Referral Quick Share */}
               <div className="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-2.5">
-                <div className="flex items-center gap-2 text-sm font-extrabold text-amber-900">
-                  <Share2 className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>{copy.receipt.referralBoxTitle}</span>
+                <div className="flex items-center justify-between gap-2 text-sm font-extrabold text-amber-900">
+                  <span className="flex items-center gap-2">
+                    <Share2 className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>{copy.receipt.referralBoxTitle}</span>
+                  </span>
+                  <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-amber-200/70 text-amber-950">
+                    {receiptData.ownRefCode}
+                  </span>
                 </div>
                 <p className="text-xs text-amber-800/90 leading-relaxed">
                   {copy.receipt.referralBoxDesc}

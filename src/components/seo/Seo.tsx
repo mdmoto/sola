@@ -10,6 +10,7 @@ import {
   geoKeywords,
 } from "@/lib/geo";
 import { CampaignLang, SUBSIDY_CAMPAIGN_COPY } from "@/locales/subsidyCampaign";
+import { PRIVACY_POLICY_COPY, TERMS_OF_SERVICE_COPY } from "@/locales/legalCopy";
 
 const routeToSeoKey: Record<string, string> = {
   "/": "home",
@@ -19,6 +20,8 @@ const routeToSeoKey: Record<string, string> = {
   "/pricing": "pricing",
   "/contact": "contact",
   "/careers": "careers",
+  "/privacy": "privacy",
+  "/terms": "terms",
 };
 
 function canonicalUrl(pathname: string) {
@@ -84,10 +87,18 @@ export default function Seo() {
     const title =
       normalizedPathname === "/"
         ? SUBSIDY_CAMPAIGN_COPY[campaignLang].meta.title
+        : normalizedPathname === "/privacy"
+        ? PRIVACY_POLICY_COPY[campaignLang].metaTitle
+        : normalizedPathname === "/terms"
+        ? TERMS_OF_SERVICE_COPY[campaignLang].metaTitle
         : t(`seo.pages.${seoKey}.title`);
     const description =
       normalizedPathname === "/"
         ? SUBSIDY_CAMPAIGN_COPY[campaignLang].meta.description
+        : normalizedPathname === "/privacy"
+        ? PRIVACY_POLICY_COPY[campaignLang].metaDescription
+        : normalizedPathname === "/terms"
+        ? TERMS_OF_SERVICE_COPY[campaignLang].metaDescription
         : t(`seo.pages.${seoKey}.description`);
     const url = canonicalUrl(normalizedPathname);
 
@@ -123,7 +134,13 @@ export default function Seo() {
 
     upsertJsonLd("jsonld-local-business", buildLocalBusinessSchema(description, url));
     upsertJsonLd("jsonld-website", buildWebSiteSchema(t("seo.defaultDescription")));
-    upsertJsonLd("jsonld-breadcrumbs", buildBreadcrumbSchema(normalizedPathname, t(`nav.${seoKey}`)));
+    const breadcrumbLabel =
+      normalizedPathname === "/privacy"
+        ? t("footer.privacy")
+        : normalizedPathname === "/terms"
+        ? t("footer.terms")
+        : t(`nav.${seoKey}`);
+    upsertJsonLd("jsonld-breadcrumbs", buildBreadcrumbSchema(normalizedPathname, breadcrumbLabel));
 
     if (normalizedPathname === "/") {
       const homeFaqs = SUBSIDY_CAMPAIGN_COPY[campaignLang].faqsSection.items;

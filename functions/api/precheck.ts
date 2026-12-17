@@ -80,6 +80,21 @@ function sanitizeOrderNo(raw: string | null): string {
   return generateSecureOrderNo();
 }
 
+function sanitizeOrGenerateOwnRefCode(raw: string | null): string {
+  const cleaned = (raw || "").trim().toUpperCase();
+  if (/^CS-[A-Z0-9]{6}$/.test(cleaned)) {
+    return cleaned;
+  }
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  let suffix = "";
+  for (let i = 0; i < 6; i++) {
+    suffix += alphabet[bytes[i] % alphabet.length];
+  }
+  return `CS-${suffix}`;
+}
+
 function arrayBufferToBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
   let binary = "";
@@ -167,7 +182,8 @@ async function sendResendEmail(
         <tr><td style="padding: 10px 14px; font-weight: bold; width: 140px;">预审单号</td><td style="padding: 10px 14px;">${orderNo}</td></tr>
         <tr><td style="padding: 10px 14px; font-weight: bold;">泰国手机号</td><td style="padding: 10px 14px;">${meta.phone}</td></tr>
         <tr><td style="padding: 10px 14px; font-weight: bold;">LINE ID</td><td style="padding: 10px 14px;">${meta.line_id || "-"}</td></tr>
-        <tr><td style="padding: 10px 14px; font-weight: bold;">老带新推荐码</td><td style="padding: 10px 14px;">${meta.ref_code || "-"}</td></tr>
+        <tr><td style="padding: 10px 14px; font-weight: bold;">上级推荐码</td><td style="padding: 10px 14px;">${meta.ref_code || "-"}</td></tr>
+        <tr><td style="padding: 10px 14px; font-weight: bold;">该客户裂变码</td><td style="padding: 10px 14px;">${meta.own_ref_code || "-"}</td></tr>
         <tr><td style="padding: 10px 14px; font-weight: bold;">界面语言</td><td style="padding: 10px 14px;">${meta.lang}</td></tr>
         <tr><td style="padding: 10px 14px; font-weight: bold;">R2 归档目录</td><td style="padding: 10px 14px;">${meta.r2_prefix || "未绑定 R2（仅附件）"}</td></tr>
         <tr><td style="padding: 10px 14px; font-weight: bold;">提交时间</td><td style="padding: 10px 14px;">${meta.submitted_at}</td></tr>
@@ -175,7 +191,20 @@ async function sendResendEmail(
     </div>
   `;
 
-  const res = await fetch("https://api.resend.com/emails", {
+  const text = [
+    `新客户 3kW 零首付光伏预审单：${orderNo}`,
+    `泰国手机号: ${meta.phone}`,
+    `LINE ID: ${meta.line_id || "-"}`,
+    `上级推荐码: ${meta.ref_code || "-"}`,
+    `该客户专属裂变码: ${meta.own_ref_code || "-"}`,
+    `语言: ${meta.lang}`,
+    `R2 归档目录: ${meta.r2_prefix || "-"}`,
+    `提交时间: ${meta.submitted_at}`,
+  ].join("\n");
+
+  const subject = `[ColaSola 0฿ 预审] ${orderNo} | 手机: ${meta.phone}${meta.ref_code ? ` | 推荐码: ${meta.ref_code}` : ""}`;
+
+  let res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -184,11 +213,31 @@ async function sendResendEmail(
     body: JSON.stringify({
       from: fromAddr,
       to: recipients,
-      subject: `[ColaSola 0฿ 预审] ${orderNo} | 手机: ${meta.phone}${meta.ref_code ? ` | 推荐码: ${meta.ref_code}` : ""}`,
+      subject,
       html,
+      text,
       attachments,
     }),
   });
+
+  // Automatic fallback to onboarding@resend.dev if colasola.com DNS verification in Resend is still pending
+  if (res.status === 403 && !fromAddr.includes("onboarding@resend.dev")) {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "ColaSola Precheck <onboarding@resend.dev>",
+        to: recipients,
+        subject,
+        html,
+        text,
+        attachments,
+      }),
+    });
+  }
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "unknown");
@@ -226,16 +275,26 @@ export const onRequestOptions = async (): Promise<Response> => {
  */
 export const onRequestGet = async (context: PagesEventContext): Promise<Response> => {
   const { env } = context;
+  const telegramReady = Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
+  const resendReady = Boolean(env.RESEND_API_KEY);
+  const feishuReady = Boolean(env.FEISHU_WEBHOOK_URL);
+  const webhookReady = Boolean(env.FORWARD_WEBHOOK_URL);
+  const anyAlertReady = telegramReady || resendReady || feishuReady || webhookReady;
+
   return jsonResponse({
     ok: true,
     service: "colasola-peoples-solar-precheck",
     timestamp: new Date().toISOString(),
+    alert_ready: anyAlertReady,
+    alert_notice: anyAlertReady
+      ? "Real-time lead notification channel is active."
+      : "ACTION_NEEDED: Photos are archived to R2, but no real-time notification secret (RESEND_API_KEY, TELEGRAM_BOT_TOKEN+TELEGRAM_CHAT_ID, or FEISHU_WEBHOOK_URL) is set in Cloudflare Pages yet.",
     channels_ready: {
       r2_bucket_bound: Boolean(env.PRECHECK_BUCKET),
-      telegram_configured: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID),
-      resend_email_configured: Boolean(env.RESEND_API_KEY),
-      feishu_configured: Boolean(env.FEISHU_WEBHOOK_URL),
-      forward_webhook_configured: Boolean(env.FORWARD_WEBHOOK_URL),
+      telegram_configured: telegramReady,
+      resend_email_configured: resendReady,
+      feishu_configured: feishuReady,
+      forward_webhook_configured: webhookReady,
     },
   });
 };
@@ -254,6 +313,7 @@ export const onRequestPost = async (context: PagesEventContext): Promise<Respons
     const phone = String(formData.get("phone") || "").trim();
     const lineId = String(formData.get("line_id") || "").trim();
     const refCode = String(formData.get("ref_code") || "").trim();
+    const ownRefCode = sanitizeOrGenerateOwnRefCode(formData.get("own_ref_code") as string | null);
     const source = String(formData.get("source") || "web").trim();
     const lang = String(formData.get("lang") || "th").trim();
     const pdpaConsent = String(formData.get("pdpa_consent") || "true").trim();
@@ -318,6 +378,7 @@ export const onRequestPost = async (context: PagesEventContext): Promise<Respons
       phone,
       line_id: lineId,
       ref_code: refCode,
+      own_ref_code: ownRefCode,
       lang,
       pdpa_consent: "true",
       country: cfCountry,
@@ -363,7 +424,8 @@ export const onRequestPost = async (context: PagesEventContext): Promise<Respons
       `单号: ${orderNo}`,
       `手机: ${phone}`,
       `LINE ID: ${lineId || "未填"}`,
-      `推荐码: ${refCode || "无"}`,
+      `上级推荐码: ${refCode || "无"}`,
+      `客户裂变码: ${ownRefCode}`,
       `语言: ${lang.toUpperCase()} | 照片: ${photos.length} 张`,
       r2Prefix ? `R2归档: ${r2Prefix}` : `提示: 身份证已含本地 PDPA 防盗水印`,
       `时间: ${submittedAt}`,
@@ -407,6 +469,7 @@ export const onRequestPost = async (context: PagesEventContext): Promise<Respons
     return jsonResponse({
       ok: true,
       order_no: orderNo,
+      own_ref_code: ownRefCode,
       stored_r2: Boolean(env.PRECHECK_BUCKET),
       notified_channels: notificationTasks.length,
     });

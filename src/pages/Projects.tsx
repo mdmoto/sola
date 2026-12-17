@@ -2,50 +2,13 @@ import { motion } from "framer-motion";
 import { MapPin, Zap, Home as HomeIcon, Building2, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-function ProjectIllustration({ seed }: { seed: number }) {
-  const rows = 3 + (seed % 2);
-  const cols = 5 + (seed % 3);
-  const skies = ["#0B3B66", "#00243F", "#0E4A7A"];
-  return (
-    <svg
-      viewBox="0 0 400 300"
-      className="w-full h-full group-hover:scale-105 transition-transform duration-700"
-      role="img"
-      aria-hidden="true"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <rect width="400" height="300" fill={skies[seed % skies.length]} />
-      <circle cx={300 - (seed % 3) * 60} cy="70" r="90" fill="#FFB81C" opacity="0.18" />
-      <circle cx={300 - (seed % 3) * 60} cy="70" r="36" fill="#FFCB4F" />
-      <polygon points="60,300 110,170 290,170 340,300" fill="#DDE6EF" />
-      <polygon points="60,300 110,170 96,170 40,300" fill="#B9C8D6" />
-      {Array.from({ length: rows }).map((_, r) => {
-        const yt = 184 + r * 28;
-        const left = 110 - (50 * (yt - 170)) / 130 + 14;
-        const right = 290 + (50 * (yt - 170)) / 130 - 14;
-        const w = (right - left) / cols;
-        return Array.from({ length: cols }).map((__, c) => (
-          <rect
-            key={`${r}-${c}`}
-            x={left + c * w + 1.5}
-            y={yt}
-            width={w - 3}
-            height={24}
-            rx={1.5}
-            fill="#123A63"
-            stroke="#6E9CC4"
-            strokeWidth="0.8"
-          />
-        ));
-      })}
-    </svg>
-  );
-}
-
 export default function Projects() {
   const { t } = useTranslation();
 
-  const projectCopy = t("projects.items", { returnObjects: true }) as Array<{ title: string; type: "residential" | "commercial" }>;
+  const projectCopy = t("projects.items", { returnObjects: true }) as Array<{
+    title: string;
+    type: "residential" | "commercial";
+  }>;
 
   const projects = [
     {
@@ -54,8 +17,9 @@ export default function Projects() {
       location: "Mahidol Road, Chiang Mai",
       type: t(`projects.types.${projectCopy[0]?.type ?? "commercial"}`),
       capacity: "45 kW",
+      image: "/images/projects/chiang-mai-commercial-45kw.jpg",
       link: "https://lazzor.com",
-      icon: <Building2 className="w-5 h-5" />
+      icon: <Building2 className="w-5 h-5" />,
     },
     {
       id: 2,
@@ -63,7 +27,8 @@ export default function Projects() {
       location: "Mae Rim, Chiang Mai",
       type: t(`projects.types.${projectCopy[1]?.type ?? "residential"}`),
       capacity: "8 kW",
-      icon: <HomeIcon className="w-5 h-5" />
+      image: "/images/projects/mae-rim-villa-8kw.jpg",
+      icon: <HomeIcon className="w-5 h-5" />,
     },
     {
       id: 3,
@@ -71,7 +36,8 @@ export default function Projects() {
       location: "Chiang Rai, Thailand",
       type: t(`projects.types.${projectCopy[2]?.type ?? "commercial"}`),
       capacity: "20 kW",
-      icon: <Building2 className="w-5 h-5" />
+      image: "/images/projects/chiang-rai-resort-20kw.jpg",
+      icon: <Building2 className="w-5 h-5" />,
     },
     {
       id: 4,
@@ -79,7 +45,8 @@ export default function Projects() {
       location: "Hang Dong, Chiang Mai",
       type: t(`projects.types.${projectCopy[3]?.type ?? "residential"}`),
       capacity: "12 kW",
-      icon: <HomeIcon className="w-5 h-5" />
+      image: "/images/projects/hang-dong-install.jpg",
+      icon: <HomeIcon className="w-5 h-5" />,
     },
     {
       id: 5,
@@ -87,7 +54,8 @@ export default function Projects() {
       location: "Lamphun, Thailand",
       type: t(`projects.types.${projectCopy[4]?.type ?? "commercial"}`),
       capacity: "30 kW",
-      icon: <Building2 className="w-5 h-5" />
+      image: "/images/projects/panel-cleaning-om.jpg",
+      icon: <Building2 className="w-5 h-5" />,
     },
     {
       id: 6,
@@ -95,16 +63,9 @@ export default function Projects() {
       location: "Lampang, Thailand",
       type: t(`projects.types.${projectCopy[5]?.type ?? "commercial"}`),
       capacity: "18 kW",
-      icon: <Building2 className="w-5 h-5" />
+      image: "/images/projects/engineer-inspection.jpg",
+      icon: <Building2 className="w-5 h-5" />,
     },
-    {
-      id: 7,
-      title: projectCopy[6]?.title,
-      location: "Rawai, Phuket",
-      type: t(`projects.types.${projectCopy[6]?.type ?? "residential"}`),
-      capacity: "8 kW",
-      icon: <HomeIcon className="w-5 h-5" />
-    }
   ];
 
   return (
@@ -136,15 +97,19 @@ export default function Projects() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
+                transition={{ delay: index * 0.08, duration: 0.5 }}
                 className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-cola-blue-dark/10 transition-all duration-300 border border-transparent hover:border-cola-blue/10"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  {/* Illustration placeholder: swap for a real install photo (e.g. /projects/<id>.jpg) when available */}
-                  <ProjectIllustration seed={index} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-cola-blue-dark px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1.5 shadow-sm">
-                    <Zap className="w-4 h-4" />
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-cola-blue-dark px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1.5 shadow-sm">
+                    <Zap className="w-4 h-4 text-cola-yellow-dark" />
                     {project.capacity}
                   </div>
                 </div>
@@ -153,7 +118,9 @@ export default function Projects() {
                     {project.icon}
                     {project.type}
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-cola-blue transition-colors">{project.title}</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-cola-blue transition-colors">
+                    {project.title}
+                  </h3>
                   <div className="flex items-center gap-2 text-gray-500">
                     <MapPin className="w-5 h-5 shrink-0" />
                     <span>{project.location}</span>

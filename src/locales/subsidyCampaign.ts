@@ -139,6 +139,8 @@ export interface CampaignCopy {
     title: string;
     desc: string;
     inputPlaceholder: string;
+    randomBtn: string;
+    phonePrivacyWarning: string;
     generateLabel: string;
     copyLinkBtn: string;
     shareLineBtn: string;
@@ -392,9 +394,11 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
     referralSection: {
       badge: "โปรแกรมแนะนำเพื่อนบ้าน (Neighbor Referral)",
       title: "ชวนเพื่อนบ้านติดโซลาร์ 0 บาท รับค่าแนะนำ 2,000 บาท/หลัง!",
-      desc: "สร้างลิงก์แนะนำส่วนตัวของคุณด้านล่าง ส่งต่อให้เพื่อนบ้านหรือกลุ่มไลน์หมู่บ้าน เมื่อเพื่อนบ้านติดตั้งและขนานไฟกับการไฟฟ้าเสร็จสมบูรณ์ (COD) รับทันที 2,000 บาทต่อหลัง ไม่จำกัดจำนวนหลัง!",
-      inputPlaceholder: "ใส่เบอร์โทร หรือชื่อเล่นของคุณเพื่อสร้างลิงก์ (เช่น 0812345678)",
-      generateLabel: "ลิงก์แนะนำส่วนตัวของคุณ:",
+      desc: "ระบบสร้างรหัสแนะนำแบบสุ่มเพื่อปกป้องเบอร์โทรของคุณ ส่งลิงก์ต่อให้เพื่อนบ้านหรือกลุ่มไลน์หมู่บ้าน (แจ้งรหัสนี้ทาง LINE OA ของเราเพื่อผูกบัญชีรับเงิน) รับทันที 2,000 บาท/หลัง หลังบ้านเพื่อนขนานไฟ (COD) สำเร็จ!",
+      inputPlaceholder: "รหัสแนะนำแบบสุ่ม หรือตั้งชื่อรหัสเอง (ห้ามใช้เบอร์โทรเพื่อความปลอดภัย)",
+      randomBtn: "สุ่มรหัสใหม่",
+      phonePrivacyWarning: "เพื่อปกป้องข้อมูลส่วนบุคคล กรุณาใช้รหัสสุ่มหรือชื่อเล่นแทนเบอร์โทรศัพท์มือถือ",
+      generateLabel: "ลิงก์แนะนำส่วนตัวของคุณ (ไม่เปิดเผยเบอร์โทร):",
       copyLinkBtn: "คัดลอกลิงก์แนะนำ",
       shareLineBtn: "แชร์เข้า LINE ทันที",
       complianceNote:
@@ -668,9 +672,11 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
     referralSection: {
       badge: "Neighbor-to-Neighbor Referral Program",
       title: "Refer Neighbors & Earn 2,000 THB per Connected Home!",
-      desc: "Generate your personal referral link below and share it with neighbors or village LINE groups. Earn 2,000 THB for every referred household once they complete official grid connection (COD)!",
-      inputPlaceholder: "Enter your phone number or code (e.g. 0812345678)",
-      generateLabel: "Your Personal Referral Link:",
+      desc: "We generate a privacy-safe random code so your phone number is never exposed in group chats. Share your link below (and message your code to our LINE OA to register payout) to earn 2,000 THB per home upon COD!",
+      inputPlaceholder: "Random code or custom alias (avoid using your phone number)",
+      randomBtn: "Randomize",
+      phonePrivacyWarning: "For your privacy, please use a random code or alias instead of your mobile number.",
+      generateLabel: "Your Privacy-Safe Referral Link:",
       copyLinkBtn: "Copy Referral Link",
       shareLineBtn: "Share on LINE",
       complianceNote:
@@ -943,9 +949,11 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
     referralSection: {
       badge: "老带新邻里裂变计划",
       title: "推荐邻居免费装光伏，并网后每户享 2,000 泰铢答谢金！",
-      desc: "在下方输入您的手机号或代号即可生成专属推广链接，发到别墅小区群或邻居 LINE。每成功推荐一户完成并网通电 (COD)，即发放 2,000 泰铢推广答谢金，上不封顶！",
-      inputPlaceholder: "输入您的手机号或推荐代号（如 0812345678）",
-      generateLabel: "您的专属带参推荐链接：",
+      desc: "系统已为您自动生成脱敏随机推荐编号（保护手机号不外泄）。复制链接发到小区群或邻居 LINE，并把编号发给 Colasola 官方 LINE 报备即可，每户完成并网 (COD) 即享 2,000 泰铢答谢金！",
+      inputPlaceholder: "随机推荐编号或自定义代号（请勿直接填手机号以防隐私泄露）",
+      randomBtn: "换个随机码",
+      phonePrivacyWarning: "为防止转发时泄露您的私人号码，请使用随机编号或英文代号，勿直接填入手机号。",
+      generateLabel: "您的隐私安全专属推荐链接：",
       copyLinkBtn: "一键复制推荐链接",
       shareLineBtn: "直接转发到 LINE",
       complianceNote:

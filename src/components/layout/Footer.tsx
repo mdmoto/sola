@@ -168,8 +168,8 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-gray-800 text-center text-sm text-gray-500 flex flex-col md:flex-row items-center justify-between gap-4">
           <p>&copy; {new Date().getFullYear()} ColaSola (Colasola Co., Ltd.). All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-white transition-colors">{t("footer.privacy")}</a>
-            <a href="#" className="hover:text-white transition-colors">{t("footer.terms")}</a>
+            <Link to="/privacy" className="hover:text-white transition-colors">{t("footer.privacy")}</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">{t("footer.terms")}</Link>
           </div>
         </div>
       </div>

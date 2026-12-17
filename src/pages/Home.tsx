@@ -11,6 +11,7 @@ import {
   Coins,
   Copy,
   Gift,
+  RefreshCw,
   Share2,
   ShieldCheck,
   Sparkles,
@@ -21,6 +22,11 @@ import {
   CampaignLang,
   SUBSIDY_CAMPAIGN_COPY,
 } from "@/locales/subsidyCampaign";
+import {
+  getOrCreateOwnRefCode,
+  looksLikePhoneNumber,
+  rotateOwnRefCode,
+} from "@/lib/referralCode";
 
 function LineIconSmall({ className }: { className?: string }) {
   return (
@@ -108,7 +114,7 @@ export default function Home() {
 
   const [requestedTab, setRequestedTab] = useState<"web" | "line">("web");
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
-  const [refInput, setRefInput] = useState<string>("");
+  const [refInput, setRefInput] = useState<string>(() => getOrCreateOwnRefCode());
   const [refCopied, setRefCopied] = useState<boolean>(false);
   const [showStickyCta, setShowStickyCta] = useState<boolean>(false);
 
@@ -151,9 +157,11 @@ export default function Home() {
   // Only build a referral link once the visitor has typed their own code,
   // so nobody shares a meaningless placeholder link.
   const cleanRefCode = refInput.trim().replace(/\s+/g, "");
-  const referralLink = cleanRefCode
-    ? `https://www.colasola.com/?ref=${encodeURIComponent(cleanRefCode)}`
-    : "";
+  const isPhoneEntered = looksLikePhoneNumber(cleanRefCode);
+  const referralLink =
+    cleanRefCode && !isPhoneEntered
+      ? `https://www.colasola.com/?ref=${encodeURIComponent(cleanRefCode)}`
+      : "";
 
   const handleCopyReferralLink = async () => {
     if (!referralLink) return;
@@ -477,9 +485,22 @@ export default function Home() {
 
             <div className="lg:col-span-6">
               <div className="rounded-2xl bg-white text-ink p-5 sm:p-7 space-y-4">
-                <label htmlFor="ref-input" className="block text-sm font-semibold text-ink">
-                  {copy.referralSection.inputPlaceholder}
-                </label>
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="ref-input" className="block text-sm font-semibold text-ink">
+                    {copy.referralSection.inputPlaceholder}
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRefInput(rotateOwnRefCode());
+                      setRefCopied(false);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-cola-blue hover:text-cola-blue-dark shrink-0"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{copy.referralSection.randomBtn}</span>
+                  </button>
+                </div>
                 <input
                   id="ref-input"
                   type="text"
@@ -487,9 +508,18 @@ export default function Home() {
                   autoComplete="off"
                   value={refInput}
                   onChange={(e) => setRefInput(e.target.value)}
-                  placeholder="0812345678"
-                  className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-ink placeholder:text-slate-400 text-base focus:outline-none focus:ring-2 focus:ring-cola-yellow focus:border-transparent"
+                  placeholder="CS-8K4M9P"
+                  className={`w-full px-4 py-3.5 rounded-xl border bg-white text-ink placeholder:text-slate-400 text-base font-mono focus:outline-none focus:ring-2 ${
+                    isPhoneEntered
+                      ? "border-amber-500 focus:ring-amber-400"
+                      : "border-slate-300 focus:ring-cola-yellow focus:border-transparent"
+                  }`}
                 />
+                {isPhoneEntered && (
+                  <p role="alert" className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                    {copy.referralSection.phonePrivacyWarning}
+                  </p>
+                )}
 
                 <div className="rounded-xl bg-paper border border-slate-200 px-4 py-3 min-h-[3.5rem]">
                   <p className="text-xs text-slate-500">{copy.referralSection.generateLabel}</p>

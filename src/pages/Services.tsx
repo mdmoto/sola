@@ -21,7 +21,7 @@ export default function Services() {
       icon: <PenTool className="w-10 h-10" />,
       desc: serviceCopy[0]?.desc,
       features: serviceCopy[0]?.features ?? [],
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=engineer%20looking%20at%20solar%20blueprints%20in%20a%20villa%20garden%2C%20high%20quality&image_size=landscape_4_3"
+      img: "/images/projects/mae-rim-villa-8kw.jpg"
     },
     {
       id: "procurement",
@@ -29,7 +29,7 @@ export default function Services() {
       icon: <Box className="w-10 h-10" />,
       desc: serviceCopy[1]?.desc,
       features: serviceCopy[1]?.features ?? [],
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=official%20document%20stamp%20solar%20energy%20contract%2C%20professional&image_size=landscape_4_3"
+      img: "/images/projects/engineer-inspection.jpg"
     },
     {
       id: "construction",
@@ -37,7 +37,7 @@ export default function Services() {
       icon: <Hammer className="w-10 h-10" />,
       desc: serviceCopy[2]?.desc,
       features: serviceCopy[2]?.features ?? [],
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=construction%20workers%20installing%20solar%20panels%20on%20villa%20roof%2C%20high%20quality&image_size=landscape_4_3"
+      img: "/images/projects/hang-dong-install.jpg"
     },
     {
       id: "operations",
@@ -45,7 +45,7 @@ export default function Services() {
       icon: <Wrench className="w-10 h-10" />,
       desc: serviceCopy[3]?.desc,
       features: serviceCopy[3]?.features ?? [],
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=smiling%20technician%20cleaning%20solar%20panel%20on%20house%20roof%2C%20high%20quality&image_size=landscape_4_3"
+      img: "/images/projects/panel-cleaning-om.jpg"
     }
   ];
 
