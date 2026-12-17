@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -100,12 +100,11 @@ export default function Navbar() {
 
           <a
             href="https://lazzor.com"
-            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-cola-blue bg-gray-50 hover:bg-gray-100/90 px-3 py-1.5 rounded-full border border-gray-200 transition-all group/back"
+            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-cola-blue-deep bg-gray-50 hover:bg-gray-100 px-3 py-1.5 rounded-md border border-gray-200 group/back"
             title="Chiang Mai AI Center (lazzor.com)"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>{t("nav.backToCmai")}</span>
-            <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover/back:text-cola-blue transition-colors" />
+            <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover/back:text-cola-blue-deep" />
           </a>
         </div>
 
@@ -170,9 +169,8 @@ export default function Navbar() {
           <button
             type="button"
             onClick={handleJumpToPrecheck}
-            className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-cola-green to-emerald-600 hover:from-cola-green-dark hover:to-emerald-700 text-white px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all shadow-sm hover:shadow-md active:scale-95 whitespace-nowrap"
+            className="hidden sm:inline-flex items-center bg-cola-yellow hover:bg-cola-yellow-light text-cola-blue-deep px-4 py-2 rounded-lg text-xs md:text-sm font-display font-bold whitespace-nowrap"
           >
-            <Sparkles className="w-3.5 h-3.5 text-cola-yellow-light" />
             <span>{ctaLabelByLang[currentLang] ?? ctaLabelByLang.th}</span>
           </button>
 
@@ -201,9 +199,8 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleJumpToPrecheck}
-                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-cola-green to-emerald-600 text-white px-5 py-3.5 rounded-2xl text-base font-bold shadow-md active:scale-98 mb-1"
+                className="w-full flex items-center justify-center bg-cola-yellow text-cola-blue-deep px-5 py-3.5 rounded-lg text-base font-display font-bold mb-1"
               >
-                <Sparkles className="w-4 h-4 text-cola-yellow-light" />
                 <span>{ctaLabelByLang[currentLang] ?? ctaLabelByLang.th}</span>
               </button>
 
