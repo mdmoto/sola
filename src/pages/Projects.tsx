@@ -2,6 +2,46 @@ import { motion } from "framer-motion";
 import { MapPin, Zap, Home as HomeIcon, Building2, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+function ProjectIllustration({ seed }: { seed: number }) {
+  const rows = 3 + (seed % 2);
+  const cols = 5 + (seed % 3);
+  const skies = ["#0B3B66", "#00243F", "#0E4A7A"];
+  return (
+    <svg
+      viewBox="0 0 400 300"
+      className="w-full h-full group-hover:scale-105 transition-transform duration-700"
+      role="img"
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <rect width="400" height="300" fill={skies[seed % skies.length]} />
+      <circle cx={300 - (seed % 3) * 60} cy="70" r="90" fill="#FFB81C" opacity="0.18" />
+      <circle cx={300 - (seed % 3) * 60} cy="70" r="36" fill="#FFCB4F" />
+      <polygon points="60,300 110,170 290,170 340,300" fill="#DDE6EF" />
+      <polygon points="60,300 110,170 96,170 40,300" fill="#B9C8D6" />
+      {Array.from({ length: rows }).map((_, r) => {
+        const yt = 184 + r * 28;
+        const left = 110 - (50 * (yt - 170)) / 130 + 14;
+        const right = 290 + (50 * (yt - 170)) / 130 - 14;
+        const w = (right - left) / cols;
+        return Array.from({ length: cols }).map((__, c) => (
+          <rect
+            key={`${r}-${c}`}
+            x={left + c * w + 1.5}
+            y={yt}
+            width={w - 3}
+            height={24}
+            rx={1.5}
+            fill="#123A63"
+            stroke="#6E9CC4"
+            strokeWidth="0.8"
+          />
+        ));
+      })}
+    </svg>
+  );
+}
+
 export default function Projects() {
   const { t } = useTranslation();
 
@@ -15,8 +55,7 @@ export default function Projects() {
       type: t(`projects.types.${projectCopy[0]?.type ?? "commercial"}`),
       capacity: "45 kW",
       link: "https://lazzor.com",
-      icon: <Building2 className="w-5 h-5" />,
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20commercial%20technology%20office%20building%20with%20rooftop%20solar%20panels%2C%20chiang%20mai%20thailand%2C%20sunny%20day%2C%20high%20quality&image_size=landscape_4_3"
+      icon: <Building2 className="w-5 h-5" />
     },
     {
       id: 2,
@@ -24,8 +63,7 @@ export default function Projects() {
       location: "Mae Rim, Chiang Mai",
       type: t(`projects.types.${projectCopy[1]?.type ?? "residential"}`),
       capacity: "8 kW",
-      icon: <HomeIcon className="w-5 h-5" />,
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=mountain%20view%20villa%20in%20mae%20rim%20chiang%20mai%20with%20solar%20panels%20on%20roof%2C%20high%20quality&image_size=landscape_4_3"
+      icon: <HomeIcon className="w-5 h-5" />
     },
     {
       id: 3,
@@ -33,8 +71,7 @@ export default function Projects() {
       location: "Chiang Rai, Thailand",
       type: t(`projects.types.${projectCopy[2]?.type ?? "commercial"}`),
       capacity: "20 kW",
-      icon: <Building2 className="w-5 h-5" />,
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=organic%20farm%20homestay%20in%20chiang%20rai%20with%20solar%20panels%20on%20roof%2C%20northern%20thailand%2C%20high%20quality&image_size=landscape_4_3"
+      icon: <Building2 className="w-5 h-5" />
     },
     {
       id: 4,
@@ -42,8 +79,7 @@ export default function Projects() {
       location: "Hang Dong, Chiang Mai",
       type: t(`projects.types.${projectCopy[3]?.type ?? "residential"}`),
       capacity: "12 kW",
-      icon: <HomeIcon className="w-5 h-5" />,
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=beautiful%20suburban%20family%20home%20in%20hang%20dong%20chiang%20mai%20with%20solar%20panels%20on%20roof%2C%20high%20quality&image_size=landscape_4_3"
+      icon: <HomeIcon className="w-5 h-5" />
     },
     {
       id: 5,
@@ -51,8 +87,7 @@ export default function Projects() {
       location: "Lamphun, Thailand",
       type: t(`projects.types.${projectCopy[4]?.type ?? "commercial"}`),
       capacity: "30 kW",
-      icon: <Building2 className="w-5 h-5" />,
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=small%20factory%20rooftop%20solar%20system%20in%20lamphun%20northern%20thailand%2C%20professional%2C%20high%20quality&image_size=landscape_4_3"
+      icon: <Building2 className="w-5 h-5" />
     },
     {
       id: 6,
@@ -60,8 +95,7 @@ export default function Projects() {
       location: "Lampang, Thailand",
       type: t(`projects.types.${projectCopy[5]?.type ?? "commercial"}`),
       capacity: "18 kW",
-      icon: <Building2 className="w-5 h-5" />,
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=boutique%20resort%20homestay%20in%20lampang%20northern%20thailand%20with%20solar%20panels%2C%20high%20quality&image_size=landscape_4_3"
+      icon: <Building2 className="w-5 h-5" />
     },
     {
       id: 7,
@@ -69,8 +103,7 @@ export default function Projects() {
       location: "Rawai, Phuket",
       type: t(`projects.types.${projectCopy[6]?.type ?? "residential"}`),
       capacity: "8 kW",
-      icon: <HomeIcon className="w-5 h-5" />,
-      img: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20minimalist%20house%20with%20solar%20roof%2C%20sunny%20day%2C%20high%20quality&image_size=landscape_4_3"
+      icon: <HomeIcon className="w-5 h-5" />
     }
   ];
 
@@ -107,11 +140,8 @@ export default function Projects() {
                 className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-cola-blue-dark/10 transition-all duration-300 border border-transparent hover:border-cola-blue/10"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={project.img}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
+                  {/* Illustration placeholder: swap for a real install photo (e.g. /projects/<id>.jpg) when available */}
+                  <ProjectIllustration seed={index} />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-cola-blue-dark px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1.5 shadow-sm">
                     <Zap className="w-4 h-4" />

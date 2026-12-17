@@ -312,11 +312,8 @@ export default function PrecheckWidget({
     // Attach compressed images (id_card_image is strictly the Canvas-watermarked file)
     formData.append("bill_image", billPhoto.file, billPhoto.file.name);
     formData.append("id_card_image", idCardPhoto.file, idCardPhoto.file.name);
-    roofPhotos.forEach((rp, index) => {
+    roofPhotos.forEach((rp) => {
       formData.append("roof_image", rp.file, rp.file.name);
-      if (index === 1) {
-        formData.append("roof_image_2", rp.file, rp.file.name);
-      }
     });
 
     setIsSubmitting(true);
@@ -348,12 +345,10 @@ export default function PrecheckWidget({
         phoneNormalized: normalizedPhone,
       });
     } catch (err) {
-      console.warn("Webhook unavailable, falling back to local receipt capture:", err);
-      // Graceful fallback so field demos never block user conversion
-      setReceiptData({
-        orderNo: generatedOrderNo,
-        phoneNormalized: normalizedPhone,
-      });
+      // Never show a success receipt when the server did not receive the photos:
+      // the customer would believe they applied while the lead is lost.
+      console.error("Pre-check submission failed:", err);
+      setFormError(copy.submitError);
     } finally {
       setIsSubmitting(false);
     }
@@ -398,7 +393,7 @@ export default function PrecheckWidget({
             }`}
           >
             <Smartphone className="w-4 h-4 shrink-0" />
-            <span className="truncate">{copy.tabWeb}</span>
+            <span className="text-center leading-tight">{copy.tabWeb}</span>
           </button>
           <button
             type="button"
@@ -410,7 +405,7 @@ export default function PrecheckWidget({
             }`}
           >
             <LineLogoSvg className="w-4 h-4 shrink-0" />
-            <span className="truncate">{copy.tabLine}</span>
+            <span className="text-center leading-tight">{copy.tabLine}</span>
           </button>
         </div>
       </div>
@@ -893,7 +888,7 @@ export default function PrecheckWidget({
 
               {/* Validation Error Banner */}
               {formError && (
-                <div className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-semibold text-red-700">
+                <div role="alert" className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-semibold text-red-700">
                   {formError}
                 </div>
               )}

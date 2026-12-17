@@ -82,6 +82,7 @@ export interface CampaignCopy {
     pdpaTextTh: string;
     pdpaSubNote?: string;
     missingPhotosError: string;
+    submitError: string;
     submitBtn: string;
     submittingBtn: string;
     privacyFooter: string;
@@ -268,20 +269,20 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       watermarkedBadge: "ประทับลายน้ำกันปลอมแปลงแล้ว",
       slots: {
         bill: {
-          step: "① บิลค่าไฟล่าสุด (bill_image)",
+          step: "① บิลค่าไฟล่าสุด",
           title: "รูปบิลค่าไฟฟ้าเดือนล่าสุด",
           hint: "กรุณาถ่ายให้เห็น หมายเลขผู้ใช้ไฟ (CA) และ ประเภทผู้ใช้ไฟฟ้า ประเภทที่ 1 (บ้านอยู่อาศัย) อย่างชัดเจน",
           cta: "แตะเพื่อถ่ายรูป / เลือกรูปบิลค่าไฟ",
         },
         idCard: {
-          step: "② บัตรประชาชนด้านหน้า (id_card_image)",
+          step: "② บัตรประชาชนด้านหน้า",
           title: "รูปบัตรประชาชนด้านหน้าเจ้าของมิเตอร์",
           hint: "ชื่อบนบัตรต้องตรงกับชื่อในบิลค่าไฟ ระบบจะประทับลายน้ำป้องกันการนำไปใช้ต่อในเบราว์เซอร์ของคุณทันทีก่อนอัปโหลด",
           securityTag: "ระบบใส่ลายน้ำอัตโนมัติในเครื่อง ไม่อัปโหลดรูปเปล่า",
           cta: "แตะเพื่อถ่ายรูปบัตร (ใส่ลายน้ำอัตโนมัติ)",
         },
         roof: {
-          step: "③ หลังคาบ้านและตู้ไฟ (roof_image • 1–2 รูป)",
+          step: "③ หลังคาบ้านและตู้ไฟ (1–2 รูป)",
           title: "รูปมุมกว้างหลังคาบ้าน & ตู้เมนไฟภายในบ้าน",
           hint: "อัปโหลดได้ 1–2 รูป: ภาพรวมหลังคา (ยืนยันว่าไม่ใช่กระเบื้องแร่ใยหินเก่า/โครงสร้างชำรุด) และภาพเปิดฝาตู้ไฟเมน (Consumer Unit)",
           cta: "แตะเพื่อถ่ายรูปหลังคา & ตู้ไฟ (1–2 รูป)",
@@ -290,6 +291,7 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       pdpaTextTh:
         "ข้าพเจ้ายินยอมให้ Colasola ใช้ข้อมูลเพื่อตรวจสอบสิทธิ์โครงการโซลาร์ภาคประชาชนเท่านั้น (PDPA)",
       missingPhotosError: "กรุณาอัปโหลดรูปให้ครบทั้ง 3 หมวดก่อนกดส่งตรวจสอบสิทธิ์",
+      submitError: "ส่งข้อมูลไม่สำเร็จ ข้อมูลของคุณยังไม่ถึงทีมงาน กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดส่งอีกครั้ง หรือส่งรูปทาง LINE OA แทน",
       submitBtn: "ส่งตรวจสอบสิทธิ์ 0 บาททันที",
       submittingBtn: "กำลังเข้ารหัสและส่งข้อมูลตรวจสอบ...",
       privacyFooter:
@@ -540,20 +542,20 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       watermarkedBadge: "Anti-Theft Watermark Applied",
       slots: {
         bill: {
-          step: "① Recent Electricity Bill (bill_image)",
+          step: "① Recent Electricity Bill",
           title: "Latest PEA / MEA Electricity Bill",
           hint: "Please clearly capture the CA Number (หมายเลขผู้ใช้ไฟ) and Type 1 Residential Meter (ประเภทที่ 1 บ้านอยู่อาศัย).",
           cta: "Tap to Snap / Select Electricity Bill",
         },
         idCard: {
-          step: "② Homeowner Thai ID Card Front (id_card_image)",
+          step: "② Homeowner Thai ID Card Front",
           title: "Meter Owner's Thai National ID Card (Front)",
           hint: "Name must match the electricity bill. Your browser automatically stamps a diagonal anti-theft watermark locally before upload.",
           securityTag: "100% Local Canvas Watermark • Raw Image Never Uploaded",
           cta: "Tap to Snap ID Card (Auto-Watermarked)",
         },
         roof: {
-          step: "③ Roof & Distribution Box (roof_image • 1–2 photos)",
+          step: "③ Roof & Distribution Box (1–2 photos)",
           title: "Full Roof View & Main Breaker Box Interior",
           hint: "Select 1–2 photos: Roof overview (confirming non-asbestos tiles & sound structure) and inside your electrical distribution panel.",
           cta: "Tap to Snap Roof & Breaker Box (1–2 Photos)",
@@ -564,6 +566,7 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       pdpaSubNote:
         "I consent to Colasola using this information solely to verify eligibility for the People's Solar Subsidy Program (Thailand PDPA).",
       missingPhotosError: "Please upload all 3 photo categories before submitting.",
+      submitError: "Your photos were not sent, so our team has not received them yet. Check your connection and tap submit again, or send the photos via LINE OA instead.",
       submitBtn: "Submit 0-THB Eligibility Pre-Check",
       submittingBtn: "Encrypting & Uploading Pre-Check...",
       privacyFooter:
@@ -815,20 +818,20 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       watermarkedBadge: "已加本地防盗水印",
       slots: {
         bill: {
-          step: "① 近期电费账单 (bill_image)",
+          step: "① 近期电费账单",
           title: "近期电费账单照片",
           hint: "请清晰拍到 CA 编号 (หมายเลขผู้ใช้ไฟ) 及 Type 1 居民电表 (ประเภทที่ 1 บ้านอยู่อาศัย)",
           cta: "点击拍照 / 上传电费账单",
         },
         idCard: {
-          step: "② 户主身份证正面 (id_card_image)",
+          step: "② 户主身份证正面",
           title: "泰籍户主身份证正面照片",
           hint: "户主姓名需与电费单一致。系统将在浏览器本地自动添加泰文斜向半透明防盗用水印，严禁且绝不上传无水印原图",
           securityTag: "HTML5 Canvas 浏览器本地打码 • 原图绝不离机",
           cta: "点击拍照 / 上传身份证（自动加水印）",
         },
         roof: {
-          step: "③ 屋顶与配电箱照片 (roof_image • 支持 1–2 张)",
+          step: "③ 屋顶与配电箱照片 (支持 1–2 张)",
           title: "屋顶全景 & 室内配电箱照片",
           hint: "支持选 1–2 张：屋顶全景（确认非老旧石棉瓦/危房）及配电箱内部空开照",
           cta: "点击拍照 / 上传屋顶与配电箱（1–2 张）",
@@ -839,6 +842,7 @@ export const SUBSIDY_CAMPAIGN_COPY: Record<CampaignLang, CampaignCopy> = {
       pdpaSubNote:
         "本人同意 Colasola 仅将上述资料用于泰国《民间光伏补贴项目》资格预审（符合泰国 PDPA 个人数据保护法）。",
       missingPhotosError: "请先上传完整 3 项照片后再点击提交预审",
+      submitError: "提交未成功，我们尚未收到您的资料。请检查网络后再次提交，或改用 LINE OA 发送照片。",
       submitBtn: "立即提交 0 元安装资格预审",
       submittingBtn: "正在加密压缩并提交预审...",
       privacyFooter:

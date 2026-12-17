@@ -85,7 +85,7 @@ export default function Footer() {
                   className="text-xs text-gray-400 hover:text-white flex items-center gap-1.5 transition-colors"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>{t("nav.cmaiHome")} (lazzor.com) ↗</span>
+                  <span>{t("nav.cmaiHome")} ↗</span>
                 </a>
               </li>
               <li>
